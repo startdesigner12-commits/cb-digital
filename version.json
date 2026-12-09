@@ -1,1 +1,1 @@
-{"version": "0.8.1", "notas": ["Acesso de teste separado com base de dados própria, sem dados da CB", "Ajustes no celular em Pedidos e Relatórios"]}
+{"version": "0.9.0", "notas": ["Dados na nuvem: todos os aparelhos e usuários veem os mesmos orçamentos, pedidos e vendas", "Login e funcionários valem em qualquer aparelho", "Numeração de orçamentos e pedidos única para todos"]}
