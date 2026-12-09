@@ -393,16 +393,18 @@ async function enviar(){if(SUPT()||!NV||enviando)return;enviando=true;
   pushT=null;stNuvem('ok')}
  catch(e){stNuvem('off');clearTimeout(pushT);pushT=setTimeout(enviar,15000)}
  finally{enviando=false}}
-const editando=()=>{const a=document.activeElement;return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||$('#dlg').open||!$('#pv').hidden||!$('#lock').hidden};
+const editando=()=>{const a=document.activeElement;return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#view'))||$('#dlg').open||!$('#pv').hidden||!$('#lock').hidden};
 async function puxar(full){if(SUPT()||!NV)return null;
  try{const r=await rpc('cb_puxar',{p_token:NV.token,p_desde:full?null:SY.desde});const regs=r?.registros||[];let mud=false,mx=SY.desde;
   const sn=snap();
+  if(full&&regs.some(g=>g.tipo==='servico'&&!g.apagado))S.servicos=S.servicos.filter(x=>regs.some(g=>g.tipo==='servico'&&g.id===String(x.id)));
   for(const g of regs){const k=g.tipo+':'+g.id;if(!full&&sn[k]!==undefined&&SY.base[k]!==undefined&&JSON.stringify(sn[k])!==SY.base[k])continue;aplicaReg(g);mud=true;if(!mx||g.atualizado>mx)mx=g.atualizado}
   SY.desde=mx;saveSY();if(mud){saveLocal();if(editando())pendRender=true;else render()}if(!pushT&&!enviando)stNuvem('ok');return regs}
  catch(e){stNuvem('off');return null}}
 async function iniciarSync(){if(SUPT()||!NV)return;stNuvem('env');
  const prim=!Object.keys(SY.base).length;const regs=await puxar(prim);
  if(prim&&regs){const mx=Math.max(0,...S.orc.map(o=>+o.n||0),...S.pedidos.map(p=>+p.n||0));if(mx)try{await rpc('cb_ajusta_numero',{p_token:NV.token,p_max:mx})}catch(e){}}
+ if(pendRender&&!editando()){pendRender=false;render()}
  await enviar();clearInterval(pullI);pullI=setInterval(()=>puxar(false),15000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)puxar(false)});
 document.addEventListener('focusout',()=>{if(pendRender)setTimeout(()=>{if(pendRender&&!editando()){pendRender=false;render()}},400)});
@@ -417,7 +419,7 @@ const SUPT=()=>sessId()===SUP.id;
 const USR=()=>SUPT()?SUP:(NV?.user||null);
 const supPinOk=async p=>{let h='';try{h=localStorage.getItem('cb-sup-pin')||''}catch(e){}return (h||await hash('cadu123456'))===await hash('cadu'+p)};
 async function hash(t){t='cbdigital:'+t;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h.toString(16)}}
-function entrarNuvem(res,manter){NV={token:res.token,user:res.usuario};try{const v=JSON.stringify(NV);sessionStorage.setItem('cb-nv',v);if(manter)localStorage.setItem('cb-nv',v);else localStorage.removeItem('cb-nv');localStorage.setItem(SK+'-ult',res.usuario.user);sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(e){}
+function entrarNuvem(res,manter){try{document.activeElement?.blur()}catch(e){}NV={token:res.token,user:res.usuario};try{const v=JSON.stringify(NV);sessionStorage.setItem('cb-nv',v);if(manter)localStorage.setItem('cb-nv',v);else localStorage.removeItem('cb-nv');localStorage.setItem(SK+'-ult',res.usuario.user);sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(e){}
  $('#lock').hidden=true;quem();render();toast(`Bem-vindo, ${res.usuario.nome.split(' ')[0]}!`);iniciarSync()}
 function sair(){const t=SUPT();try{sessionStorage.removeItem(SK);localStorage.removeItem(SK)}catch(e){}if(t){usarBase(false);render()}
  if(NV){const tk=NV.token;rpc('cb_sair',{p_token:tk}).catch(()=>{});NV=null;try{sessionStorage.removeItem('cb-nv');localStorage.removeItem('cb-nv')}catch(e){}clearInterval(pullI)}stNuvem('fora');tela()}
