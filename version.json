@@ -1,1 +1,1 @@
-{"version": "0.8.0", "notas": ["Novo pedido direto, sem orçamento, com forma de pagamento e entrada", "Situação do pedido na lista: Não iniciado, Em andamento, Aguardando cliente, Entregue", "Editar pedido com itens", "Nova aba Relatórios com gráficos por dia, semana, mês e período"]}
+{"version": "0.8.1", "notas": ["Acesso de teste separado com base de dados própria, sem dados da CB", "Ajustes no celular em Pedidos e Relatórios"]}
