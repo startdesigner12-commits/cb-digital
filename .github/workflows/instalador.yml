@@ -1,0 +1,35 @@
+name: Instalador Windows
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copiar app
+        shell: pwsh
+        run: Copy-Item index.html, icone.png, version.json desktop/app/
+      - name: Instalar e compilar
+        working-directory: desktop
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist
+      - name: Guardar instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador-windows
+          path: desktop/dist/*.exe
+      - name: Publicar na página de Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: CB digital ${{ github.ref_name }}
+          body: Instalador do CB digital para Windows. Baixe o arquivo .exe abaixo e execute.
+          files: desktop/dist/*.exe

@@ -1,0 +1,26 @@
+{
+  "name": "cb-digital",
+  "productName": "CB digital",
+  "version": "0.7.1",
+  "description": "CB digital - Comunicação Visual e Brindes",
+  "author": "Cadu",
+  "main": "main.js",
+  "scripts": { "dist": "electron-builder --win nsis --x64 --publish never" },
+  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "br.com.cbdigital.app",
+    "productName": "CB digital",
+    "files": ["main.js", "app/**"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CB digital",
+      "artifactName": "CB-digital-Instalador-${version}.exe"
+    }
+  }
+}
