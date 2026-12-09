@@ -1,1 +1,1 @@
-{"version": "0.7.1", "notas": ["Orçamento: botões Imagem e PDF que abrem o compartilhamento (WhatsApp) sem legenda", "Lista de orçamentos com botão Ver / Enviar"]}
+{"version": "0.7.3", "notas": ["Editar orçamento salvo (itens, cliente, desconto)", "Editar pedido (cliente, descrição, valor, data, situação, entrega prevista)", "Administrador fixo cbdigital libera acesso para funcionários em Configurações › Acesso", "Funcionários com acesso limitado", "Restaurar backup na tela de primeiro acesso"]}
