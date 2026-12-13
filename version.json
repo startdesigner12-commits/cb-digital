@@ -1,1 +1,1 @@
-{"version": "0.9.3", "notas": ["Folha do orçamento com nova fonte e título sem encostar nas faixas", "Login só entra ao tocar no botão Entrar"]}
+{"version": "0.9.5", "notas": ["Excluir orçamento, pedido e venda (só administrador, com confirmação)", "Folha do orçamento com letras maiores, medidas em m² e contato só no rodapé"]}
